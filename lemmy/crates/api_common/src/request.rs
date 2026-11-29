@@ -110,6 +110,19 @@ fn allow_hosts(settings: &Settings) -> Vec<(String, u16)> {
       ));
     }
   }
+  // The passport verifier is an explicitly configured internal dependency, so allow its
+  // hostname through the SSRF guard just like the local instance and pict-rs.
+  if let Some(url) = env::var("ZKPASSPORT_VERIFY_URL")
+    .ok()
+    .and_then(|value| value.parse::<Url>().ok())
+  {
+    if let Some(host) = url.host_str() {
+      allow_hosts.push((
+        normalize_host(host),
+        url.port_or_known_default().unwrap_or(80),
+      ));
+    }
+  }
   allow_hosts
 }
 
