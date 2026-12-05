@@ -69,6 +69,7 @@ async function verifyProofs({
   // plus the bound nonce.
   const { query } = zkPassport
     .createQuery()
+    .facematch("strict")
     .bind("custom_data", expectedNonce)
     .done();
 

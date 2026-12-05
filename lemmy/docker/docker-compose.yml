@@ -74,7 +74,7 @@ services:
       - ZKPASSPORT_HOST=0.0.0.0
       - ZKPASSPORT_DOMAIN=${ZKPASSPORT_DOMAIN}
       - ZKPASSPORT_INTERNAL_SECRET=${ZKPASSPORT_INTERNAL_SECRET}
-      - NODE_ENV=dev
+      - NODE_ENV=production
     restart: unless-stopped
     logging: *default-logging
 
