@@ -80,6 +80,7 @@ async function verifyProofs({
     scope: "personhood", // must match the frontend scope
     devMode: IS_DEV,
     uniqueIdentifierType: NullifierType.SALTED,
+    verifierMode: "local",
   });
 
   if (!verified || !uniqueIdentifier) return FAILED;
